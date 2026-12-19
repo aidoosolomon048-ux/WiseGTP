@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiseGTP - AI Assistant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: #172554;
+      padding: 22px;
+      font-size: 25px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    #chat {
+      background: #1e293b;
+      min-height: 250px;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: left;
+      margin-bottom: 15px;
+    }
+    input {
+      width: 65%;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>WiseGTP 🤖</header>
+  <main>
+    <h1>Your AI Assistant</h1>
+    <p>Welcome to WiseGTP. Ask me anything!</p>
+    <div id="chat">
+      <p><b>WiseGTP:</b> Hello! Welcome. How can I help you?</p>
+    </div>
+    <input id="question" placeholder="Type your question...">
+    <button onclick="sendMessage()">Send</button>
+  </main>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("question");
+      const chat = document.getElementById("chat");
+      const question = input.value.trim();
+
+      if (!question) return;
+
+      chat.innerHTML += "<p><b>You:</b> " +
+        question.replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+        "</p>";
+
+      chat.innerHTML +=
+        "<p><b>WiseGTP:</b> This is the first demo version. " +
+        "My AI connection is not set up yet.</p>";
+
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
